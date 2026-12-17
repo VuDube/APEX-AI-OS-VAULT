@@ -1,0 +1,8 @@
+{
+  "$comment": "Signing identity inventory - REFERENCES ONLY. Never store key material, passwords or keystore files here. One entry per application, created by the authorised signing-bootstrap run (ADR-0005). Empty at foundation release.",
+  "schema": "vault/signing-inventory.schema.json#v1",
+  "updated": "2026-12-17",
+  "bootstrap_status": "not_executed",
+  "bootstrap_decision_ref": "APEX-AI-OS docs/architecture/decisions/ADR-0005-signing-bootstrap-deferred.md",
+  "keys": []
+}

@@ -1,0 +1,18 @@
+{
+  "$comment": "TEMPLATE with safe null/empty values for Yhoanes Antigravity for Android. Real values live in the app itself or approved secret storage - never in this file. Copy to a dated working copy only when a real configuration session happens.",
+  "host": "Yhoanes Antigravity for Android",
+  "licence_note": "Mixed/upstream restrictions at pinned commit 50c056cd902f93189922c1949707e81ab8ee1b2b (v2.41.1, 2026-12-15). We redistribute nothing from upstream.",
+  "recorded": null,
+  "provider_keys": {
+    "configLocations": [],
+    "note": "Keys belong in the app's own credential storage; record only the storage location names here."
+  },
+  "installed_plugins": {
+    "installed": [],
+    "note": "List plugin catalog_ids + versions actually installed on the device (from the pinned catalogue)."
+  },
+  "mcp_servers": {
+    "entries": [],
+    "note": "Configure only servers admitted in the public mcp/registry.json."
+  }
+}

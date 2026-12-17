@@ -1,0 +1,24 @@
+{
+  "record_type": "vault-bootstrap",
+  "date": "2026-12-17",
+  "executor": "APEX engineering agent (GitHub plugin, authenticated as VuDube)",
+  "actions": [
+    "Created vault governance: README, SECURITY, PRIVATE-OPERATIONS, boundary rules",
+    "Created signing governance: inventory (empty), recovery procedure (documented, drill pending)",
+    "Created credentials rules-of-engagement (no values, ever)",
+    "Created host configuration templates (agora, dsh, antigravity) with safe null values",
+    "Created private-validation workflow (secret scan + JSON validation)",
+    "Prepared signing-bootstrap workflow (workflow_dispatch + protected environment; NOT executed per ADR-0005)",
+    "Created dependabot + CODEOWNERS"
+  ],
+  "decisions_applied": [
+    "ADR-0001: vault must be private; owner badge verification outstanding",
+    "ADR-0005: signing prepared, execution deferred pending owner authorisation"
+  ],
+  "blocked_items": [
+    "signing bootstrap execution (requires owner-authorised credential + protected environment)",
+    "private-app-release workflow (deferred until a real app exists - no stub workflows)",
+    "device configuration sessions (device facts pending_discovery)"
+  ],
+  "secrets_contained": "none - verified by scan"
+}

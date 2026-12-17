@@ -1,0 +1,7 @@
+# CODEOWNERS — APEX-AI-OS-VAULT (private)
+*                                   @VuDube
+/.github/workflows/                 @VuDube
+/signing/                           @VuDube
+/credentials/                       @VuDube
+/audit-records/                     @VuDube
+/release-records/                   @VuDube

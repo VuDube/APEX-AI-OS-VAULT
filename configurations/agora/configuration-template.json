@@ -1,0 +1,18 @@
+{
+  "$comment": "TEMPLATE with safe null/empty values for Agora (newo-ether/Agora). Real values live in the app itself or approved secret storage - never in this file. Copy to a dated working copy only when a real configuration session happens.",
+  "host": "Agora (newo-ether/Agora)",
+  "licence_note": "GPL-3.0 at pinned commit 91e291e8cbf46563b9751351f5e8eeecaa996b3e (2026-12-16). Integration only via documented user-facing import/config features; no code incorporation.",
+  "recorded": null,
+  "provider_profile": {
+    "providers": [],
+    "note": "Populate via the app's own settings UI, not by editing exported files. Do not assume profile exports encrypt secrets - verify before exporting anything."
+  },
+  "mcp_servers": {
+    "entries": [],
+    "note": "Configure only servers admitted in the public mcp/registry.json with verified records."
+  },
+  "prompt_imports": {
+    "imported": [],
+    "note": "Record capability id + public release pin for each import."
+  }
+}

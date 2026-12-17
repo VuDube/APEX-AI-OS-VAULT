@@ -1,0 +1,18 @@
+{
+  "$comment": "TEMPLATE with safe null/empty values for DSH Mobile (Soodok/Deepseek-Harness-Local-Android). Real values live in the app itself or approved secret storage - never in this file. Copy to a dated working copy only when a real configuration session happens.",
+  "host": "DSH Mobile (Soodok/Deepseek-Harness-Local-Android)",
+  "licence_note": "MIT repository at pinned commit 72c35deb6c40785d3484aa781ce87753331678f7 (2026-12-16); standalone runtime referenced as AGPL-3.0 upstream. Distinguish agent runtime from model inference.",
+  "recorded": null,
+  "model_endpoints": {
+    "configured": [],
+    "note": "Model endpoints are configured in the app itself. Record only names/ids here, never keys."
+  },
+  "extensions": {
+    "installed": [],
+    "note": "Extensions must be verified per the public adapters/dsh/adapter.json evidence rules before recording."
+  },
+  "device_tools": {
+    "enabled": [],
+    "note": "Device-control routes are T4 - require owner presence and verification per use."
+  }
+}
