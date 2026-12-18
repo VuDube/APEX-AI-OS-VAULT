@@ -42,9 +42,6 @@ on:
 permissions:
   contents: read
 
-environment:
-  name: signing
-
 concurrency:
   group: signing-bootstrap
   cancel-in-progress: false
@@ -53,6 +50,8 @@ jobs:
   provision:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    environment:
+      name: signing
     env:
       APP_SLUG: ${{ github.event.inputs.app_slug }}
       APP_ID: ${{ github.event.inputs.app_application_id }}
