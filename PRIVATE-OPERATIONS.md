@@ -1,6 +1,6 @@
 # Private Operations — APEX-AI-OS-VAULT
 
-**Version:** 1.0.0 · **Date:** 2026-12-17
+**Version:** 1.1.0 · **Date:** 2026-12-18
 
 Day-to-day operating procedures for the private vault.
 
@@ -53,3 +53,23 @@ are possible. When active, releases follow the public repo's
 2. Rotate on schedule or suspicion; document rotations in
    `audit-records/` (dates + scope, never values).
 3. Compromise: revoke first, then follow SECURITY.md incident order.
+
+## O-7 · Visibility and Actions billing (recorded 2026-12-18)
+
+1. 2026-12-18: the owner temporarily made this repository PUBLIC.
+   Cause: the free tier's included Actions minutes for private
+   repositories were exhausted, so every job start was rejected before
+   any runner was allocated (planned -> failed within seconds, zero
+   steps, no logs; `private-validation` runs #6 and #7 are the recorded
+   instances). Public repositories get free Actions minutes, which
+   unblocks CI while the vault is public.
+2. Rules while public: no new private-only content may be pushed; the
+   boundary rules and the strict secret scan (`private-validation`,
+   `--all`) still apply to every push.
+3. ADR-0001 (vault must be private) resumes the moment the owner
+   reverts visibility. To keep Actions working afterwards, either stay
+   within the included private-repo minutes or raise the Actions
+   spending limit (owner setting, Billing & Licensing).
+4. `signing-bootstrap` remains dispatch-only and gated per ADR-0005:
+   protected `signing` environment (owner as required reviewer) plus a
+   short-lived `BOOTSTRAP_TOKEN`, revoked immediately after the run.
