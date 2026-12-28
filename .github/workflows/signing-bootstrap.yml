@@ -134,7 +134,10 @@ jobs:
               # Sealed box: ephemeral X25519 + XSalsa20-Poly1305 is not in cryptography;
               # use PyNaCl if present, else fail loudly (no silent fallback).
               from nacl.public import PublicKey, SealedBox
-              sealed = SealedBox(PublicKey(pk["key"].encode())).encrypt(value.encode())
+              from nacl import encoding as _naclenc
+              # FIX (run #6): the REST API returns the public key BASE64-encoded;
+              # nacl.public.PublicKey needs the Base64 encoder, not raw bytes.
+              sealed = SealedBox(PublicKey(pk["key"].encode(), _naclenc.Base64Encoder())).encrypt(value.encode())
               payload = base64.b64encode(sealed).decode()
           except ImportError:
               print("::error::PyNaCl unavailable on runner image; install it or run provisioning from a machine that has it.")
