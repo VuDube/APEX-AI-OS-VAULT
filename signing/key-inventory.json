@@ -1,8 +1,26 @@
 {
-  "$comment": "Signing identity inventory - REFERENCES ONLY. Never store key material, passwords or keystore files here. One entry per application, created by the authorised signing-bootstrap run (ADR-0005). Empty at foundation release.",
+  "$comment": "Signing identity inventory - REFERENCES ONLY. Never store key material, passwords or keystore files here. One entry per application, created by the authorised signing-bootstrap run (ADR-0005).",
   "schema": "vault/signing-inventory.schema.json#v1",
-  "updated": "2026-12-17",
-  "bootstrap_status": "not_executed",
+  "updated": "2026-12-28",
+  "bootstrap_status": "executed",
   "bootstrap_decision_ref": "APEX-AI-OS docs/architecture/decisions/ADR-0005-signing-bootstrap-deferred.md",
-  "keys": []
+  "keys": [
+    {
+      "app_slug": "apex-companion",
+      "application_id": "io.apexaios.companion",
+      "key_alias": "apex-companion-signing",
+      "algorithm": "RSA-4096, validity 10950 days",
+      "cert_sha256_fingerprint": "B8DB4D00487F5AABCE80C55BA14EF58D5BE7F75550CBE02D95C9DBC60CA8E656",
+      "created": "2026-12-28",
+      "bootstrap_run": "https://github.com/VuDube/APEX-AI-OS-VAULT/actions/runs/52386793902",
+      "secrets": [
+        "SIGNING__APEX_COMPANION_KEYSTORE_BASE64",
+        "SIGNING__APEX_COMPANION_KS_PASS",
+        "SIGNING__APEX_COMPANION_KEY_PASS",
+        "SIGNING__APEX_COMPANION_KEY_ALIAS",
+        "SIGNING__APEX_COMPANION_FINGERPRINT"
+      ],
+      "notes": "Provisioned by signing-bootstrap run #7 (workflow_dispatch, 'signing' environment created same day). BOOTSTRAP_TOKEN deleted immediately after the run per the one-time design. Run #5 (pre-fix) printed generated passwords into public logs, but that run's keystore was shredded and never provisioned - the exposed credentials are dead; the live identity from run #7 is unaffected and post-fix logs mask secrets."
+    }
+  ]
 }
