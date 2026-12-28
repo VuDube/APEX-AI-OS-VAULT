@@ -77,15 +77,21 @@ jobs:
             -alias "$ALIAS" -keyalg RSA -keysize 4096 -validity 10950 \
             -storepass "$KS_PASS" -keypass "$KEY_PASS" \
             -dname "CN=APEX-AI-OS ${APP_SLUG}, OU=APEX-AI-OS, O=VuDube, C=NL"
-          {
-            echo "KS_PASS=$KS_PASS"
-            echo "KEY_PASS=$KEY_PASS"
-            echo "KEY_ALIAS=$ALIAS"
-          } >> "$GITHUB_ENV"
+          # SECURITY FIX: never put the passwords in GITHUB_ENV - GitHub renders
+          # job-level env in every later step's log header (cleartext in public
+          # logs, as proven by run #5). Pass them via 0600 files under
+          # signing-work/ (shredded by the final step) and add-mask them.
+          printf '%s' "$KS_PASS" > signing-work/ks_pass
+          printf '%s' "$KEY_PASS" > signing-work/key_pass
+          chmod 600 signing-work/ks_pass signing-work/key_pass
+          echo "::add-mask::$KS_PASS"
+          echo "::add-mask::$KEY_PASS"
+          echo "KEY_ALIAS=$ALIAS" >> "$GITHUB_ENV"
 
       - name: Extract certificate fingerprint and verify keystore
         run: |
           set -euo pipefail
+          KS_PASS="$(cat signing-work/ks_pass)"
           FINGERPRINT=$(keytool -list -v -keystore signing-work/${APP_SLUG}.keystore \
             -storepass "$KS_PASS" -alias "$KEY_ALIAS" -J-Duser.language=en \
             | grep "SHA256:" | head -n 1 | sed 's/.*SHA256: *//' | tr -d ' :' )
@@ -97,6 +103,9 @@ jobs:
       - name: Provision repository secrets via REST API
         run: |
           set -euo pipefail
+          # FIX (run #5): PyNaCl is required for the libsodium sealed box (the
+          # fail-loudly design is kept) but the runner image does not ship it.
+          pip install --quiet pynacl==1.5.0
           base64 -w0 signing-work/${APP_SLUG}.keystore > signing-work/keystore.b64
           put_secret() {
             local name="$1" value="$2"
@@ -147,8 +156,8 @@ jobs:
           }
           export BOOTSTRAP_TOKEN="${{ secrets.BOOTSTRAP_TOKEN }}"
           put_secret "${SECRET_PREFIX}_KEYSTORE_BASE64" "$(cat signing-work/keystore.b64)"
-          put_secret "${SECRET_PREFIX}_KS_PASS" "$KS_PASS"
-          put_secret "${SECRET_PREFIX}_KEY_PASS" "$KEY_PASS"
+          put_secret "${SECRET_PREFIX}_KS_PASS" "$(cat signing-work/ks_pass)"
+          put_secret "${SECRET_PREFIX}_KEY_PASS" "$(cat signing-work/key_pass)"
           put_secret "${SECRET_PREFIX}_KEY_ALIAS" "$KEY_ALIAS"
           put_secret "${SECRET_PREFIX}_FINGERPRINT" "$FINGERPRINT"
 
